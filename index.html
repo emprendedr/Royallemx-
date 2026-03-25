@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Royallemx | Sistema de Oportunidades</title>
+  <!-- Fuentes modernas y limpias -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (gratuita) para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+      color: #0a1e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Header / Hero */
+    .hero {
+      text-align: center;
+      padding: 2rem 0 3rem;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #1E3A5F, #2B5F8A);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(43, 95, 138, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e4a6b;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(43, 95, 138, 0.2);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #0A2F44, #1C5D7A);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #2c3e4e;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      font-weight: 400;
+    }
+
+    /* Tarjetas de beneficios */
+    .benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 3rem 0 4rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 40px rgba(0,0,0,0.08);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      color: #2B5F8A;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: #2c4c6c;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    /* Sección de invitación */
+    .invitation {
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      border-radius: 48px;
+      padding: 2.5rem 2rem;
+      margin: 2rem 0 3rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid rgba(43, 95, 138, 0.2);
+    }
+
+    .invitation h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .invitation p {
+      max-width: 700px;
+      margin: 0 auto 1.8rem auto;
+      font-size: 1.1rem;
+      color: #1f3e54;
+    }
+
+    /* BOTÓN PRINCIPAL ANIMADO */
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(95deg, #1E3A5F, #2B6C97);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 18px rgba(27, 55, 85, 0.3);
+      letter-spacing: -0.2px;
+      backdrop-filter: blur(2px);
+    }
+
+    .btn-cta i {
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-cta:hover {
+      transform: scale(1.02);
+      background: linear-gradient(95deg, #143049, #1F5A7C);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+
+    .btn-cta:hover i {
+      transform: translateX(4px);
+    }
+
+    /* animación sutil de pulso */
+    @keyframes softPulse {
+      0% { box-shadow: 0 0 0 0 rgba(43, 95, 138, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(43, 95, 138, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(43, 95, 138, 0); }
+    }
+
+    .btn-cta {
+      animation: softPulse 2s infinite;
+    }
+
+    /* nota final y derechos reservados */
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      font-size: 0.85rem;
+      color: #4a627a;
+    }
+
+    .footer-note p {
+      margin: 0.3rem 0;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #1e5a7a;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .invitation {
+        padding: 1.8rem;
+      }
+      .btn-cta {
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+      }
+      .card {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero section -->
+    <div class="hero">
+      <div class="logo">ROYALLEMX</div>
+      <div class="badge">
+        <i class="fas fa-chart-line" style="margin-right: 6px;"></i> Prelanzamiento · Cupos limitados
+      </div>
+      <h1>Nuevo sistema: <br>tu dinero puede trabajar por ti</h1>
+      <div class="subhead">
+        ¿Y si te dijera que hoy puedes generar resultados sin perseguir clientes, sin ser experto en tecnología y sin depender de un salario fijo?
+      </div>
+    </div>
+
+    <!-- Beneficios clave -->
+    <div class="benefits">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-building"></i></div>
+        <h3>Apalancamiento real</h3>
+        <p>Industrias que ya existen: viajes, streaming, productos que la gente usa a diario. Ellos ponen el sistema, tú aprendes a posicionarte.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-chart-simple"></i></div>
+        <h3>Sin crear contenido complicado</h3>
+        <p>No necesitas ser influencer ni vender cara a cara. Método práctico, paso a paso, con acompañamiento.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-clock"></i></div>
+        <h3>El dinero no duerme</h3>
+        <p>Mientras tú aprendes, el sistema trabaja. Tú mantienes el control de tu capital y tus tiempos.</p>
+      </div>
+    </div>
+
+    <!-- Invitación + llamado a la acción con botón animado -->
+    <div class="invitation">
+      <h2>📌 Presentación en vivo por Zoom</h2>
+      <p>
+        Esto apenas está comenzando. Las industrias que están creciendo hoy formarán a los próximos referentes en los próximos años.<br>
+        <strong>Te voy a dar acceso directo al paso a paso</strong> — solo debes registrarte para apartar tu lugar.
+      </p>
+      <p style="font-size: 0.95rem; background: #eef3fc; padding: 0.5rem; border-radius: 40px; display: inline-block;">
+        <i class="fas fa-calendar-alt"></i> Cupo limitado · No es para todos
+      </p>
+      <div style="margin: 2rem 0 0.5rem;">
+        <!-- Botón animado que redirige al formulario de Google -->
+        <a href="https://forms.gle/r75PXfRfvRnJXbhJ7" target="_blank" rel="noopener noreferrer" class="btn-cta">
+          <i class="fas fa-video"></i> Quiero acceder a la presentación
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <p style="font-size: 0.85rem; margin-top: 1.5rem;">
+        ✅ Sin compromiso | ✅ Te enviamos el enlace de Zoom después del registro
+      </p>
+    </div>
+
+    <!-- Pequeña sección de refuerzo: sin presión -->
+    <div style="text-align: center; margin: 1rem 0 1rem;">
+      <p style="font-size: 0.9rem; background: #e2eaf1; display: inline-block; padding: 0.3rem 1.2rem; border-radius: 40px;">
+        <i class="fas fa-hand-holding-usd"></i> No se trata de trabajar más, sino de hacer que tu dinero trabaje por ti
+      </p>
+    </div>
+
+    <!-- Footer con derechos reservados -->
+    <div class="footer-note">
+      <p><span class="highlight">© 2026 Royallemx</span> — Todos los derechos reservados.</p>
+      <p>Esta página y su contenido están protegidos por las leyes de propiedad intelectual. Prohibida la reproducción total o parcial sin autorización expresa.</p>
+      <p style="margin-top: 0.6rem; font-size: 0.75rem;">Royallemx | Educación y modelos de crecimiento independiente.</p>
+    </div>
+  </div>
+</body>
+</html>
